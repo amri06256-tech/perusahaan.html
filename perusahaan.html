@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Inovasi Maju - Solusi Bisnis Terdepan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #f093fb;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: #f5576c;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #f093fb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #f5576c);
+            border-radius: 2px;
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .service-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .feature-item h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 400px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Team Section */
+        .team {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .member-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .member-info {
+            padding: 1.5rem;
+        }
+
+        .member-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-info p {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #f5576c;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #f5576c;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .hero {
+                padding: 120px 1rem 80px;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">
+                ✨ <span>INOVASI</span>
+            </div>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#team">Tim</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Wujudkan Visi Bisnis Anda</h1>
+            <p>Solusi inovatif dan terpercaya untuk transformasi digital perusahaan modern Anda</p>
+            <div>
+                <button class="btn">Mulai Sekarang</button>
+                <button class="btn btn-secondary">Pelajari Lebih Lanjut</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Layanan Kami</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">💼</div>
+                <h3>Konsultasi Bisnis</h3>
+                <p>Kami membantu mengidentifikasi peluang pertumbuhan dan strategi bisnis yang optimal untuk kesuksesan jangka panjang Anda.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🚀</div>
+                <h3>Transformasi Digital</h3>
+                <p>Implementasi solusi teknologi terkini untuk meningkatkan efisiensi operasional dan pengalaman pelanggan Anda.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">📊</div>
+                <h3>Analitik Data</h3>
+                <p>Konversi data kompleks menjadi insight berharga untuk pengambilan keputusan bisnis yang lebih cerdas dan tepat.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🛡️</div>
+                <h3>Keamanan Cyber</h3>
+                <p>Perlindungan menyeluruh terhadap ancaman cyber dan jaminan keamanan data bisnis Anda dengan standar internasional.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🌐</div>
+                <h3>Solusi Cloud</h3>
+                <p>Infrastruktur cloud yang scalable dan reliable untuk mendukung pertumbuhan bisnis Anda tanpa batasan.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">👥</div>
+                <h3>Manajemen Talenta</h3>
+                <p>Program pengembangan SDM komprehensif untuk membangun tim yang produktif dan berinovasi tinggi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Keunggulan Kami</h2>
+        <div class="features-grid">
+            <div class="feature-item fade-in">
+                <h3>✓ Berpengalaman 15+ Tahun</h3>
+                <p>Kepercayaan dari ratusan perusahaan nasional dan internasional membuktikan komitmen kami terhadap keunggulan.</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h3>✓ Tim Profesional Bersertifikat</h3>
+                <p>Tenaga ahli dengan sertifikasi internasional siap memberikan solusi terbaik untuk setiap tantangan bisnis Anda.</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h3>✓ Teknologi Terdepan</h3>
+                <p>Menggunakan platform dan tools terkini untuk memastikan solusi kami selalu relevan dan kompetitif di pasar.</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h3>✓ Dukungan 24/7</h3>
+                <p>Tim support kami siap membantu Anda kapan saja dengan response time cepat dan solusi yang efektif.</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h3>✓ ROI Terbukti</h3>
+                <p>Setiap solusi dirancang untuk memberikan return on investment yang terukur dan signifikan dalam waktu singkat.</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h3>✓ Komitmen Keberlanjutan</h3>
+                <p>Praktik bisnis yang bertanggung jawab lingkungan dan sosial untuk menciptakan dampak positif jangka panjang.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>PT. Inovasi Maju</strong> adalah perusahaan konsultasi dan solusi bisnis terkemuka yang berdedikasi untuk membantu organisasi mencapai transformasi digital yang sukses.</p>
+                <p>Dengan pengalaman lebih dari 15 tahun di industri, kami telah membantu ratusan perusahaan dari berbagai sektor untuk meningkatkan efisiensi, produktivitas, dan profitabilitas mereka.</p>
+                <p>Misi kami adalah memberdayakan bisnis Indonesia untuk berkompetisi di tingkat global melalui solusi inovatif dan teknologi terdepan yang disesuaikan dengan kebutuhan unik setiap klien.</p>
+            </div>
+            <div class="about-image">
+                🏢 Kantor Pusat Jakarta
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <h2 class="section-title">Tim Kami</h2>
+        <div class="team-grid">
+            <div class="team-member fade-in">
+                <div class="member-avatar">👨‍💼</div>
+                <div class="member-info">
+                    <h3>Budi Santoso</h3>
+                    <p>CEO & Founder</p>
+                </div>
+            </div>
+            <div class="team-member fade-in">
+                <div class="member-avatar">👩‍💻</div>
+                <div class="member-info">
+                    <h3>Siti Nurhaliza</h3>
+                    <p>CTO & Lead Developer</p>
+                </div>
+            </div>
+            <div class="team-member fade-in">
+                <div class="member-avatar">👨‍🔧</div>
+                <div class="member-info">
+                    <h3>Ahmad Wijaya</h3>
+                    <p>Head of Infrastructure</p>
+                </div>
+            </div>
+            <div class="team-member fade-in">
+                <div class="member-avatar">👩‍💼</div>
+                <div class="member-info">
+                    <h3>Eka Putri</h3>
+                    <p>Director of Sales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section style="background: white; text-align: center;" id="contact">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">
+            Siap untuk memulai transformasi digital? Hubungi tim kami hari ini untuk konsultasi gratis.
+        </p>
+        <div style="margin: 2rem 0;">
+            <p style="margin-bottom: 1rem;">📧 <strong>Email:</strong> info@inovasimaju.co.id</p>
+            <p style="margin-bottom: 1rem;">📱 <strong>Telepon:</strong> +62 (21) 1234-5678</p>
+            <p style="margin-bottom: 1rem;">📍 <strong>Alamat:</strong> Gedung Inovasi, Jl. Sudirman No. 123, Jakarta 12345</p>
+        </div>
+        <button class="btn" style="margin-top: 1rem;">Kirim Pesan</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Tentang Kami</h4>
+                <ul>
+                    <li><a href="#about">Profil Perusahaan</a></li>
+                    <li><a href="#team">Tim Kami</a></li>
+                    <li><a href="#">Berita & Blog</a></li>
+                    <li><a href="#">Karir</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Layanan</h4>
+                <ul>
+                    <li><a href="#services">Konsultasi Bisnis</a></li>
+                    <li><a href="#services">Transformasi Digital</a></li>
+                    <li><a href="#services">Analitik Data</a></li>
+                    <li><a href="#services">Keamanan Cyber</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Sosial Media</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PT. Inovasi Maju. Semua hak dilindungi. | <a href="#" style="color: #bdc3c7;">Kebijakan Privasi</a> | <a href="#" style="color: #bdc3c7;">Syarat & Ketentuan</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
